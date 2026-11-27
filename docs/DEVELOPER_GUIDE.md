@@ -32,7 +32,7 @@ English is the default language; select Russian in Settings. Business currency i
 | Application | Next.js 15 App Router, React 19, TypeScript 5 |
 | Database | PostgreSQL; Prisma Client/CLI 6.19.3; SQL migrations |
 | Authentication | NextAuth 5.0.0-beta.32, Credentials/JWT, revocable server registry |
-| UI | Shadcn/Radix, Tailwind 3, semantic CSS variables, Geist Sans/Mono, Sonner |
+| UI | Shadcn/Radix, Tailwind 3, semantic CSS variables, Onest, Google Sans, JetBrains Mono, Sonner |
 | Forms | React Hook Form, Zod |
 | Data interfaces | TanStack Table, DnD Kit and shared Kanban hooks |
 | Reporting | Recharts, @react-pdf/renderer, CSV Route Handlers |
@@ -364,7 +364,7 @@ The original ten laws remain mandatory. TASK-030 explicitly authorizes its commi
 1. **TypeScript:** strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes; no any. Business operations return Result<T,E>, not throws for expected failures. AppError has code/message/optional serializable meta. Components return JSX, HTTP handlers serialize Result, framework callbacks keep their required signatures.
 2. **Naming:** handlers are handleXxx; Server Actions use getXxx/createXxx/updateXxx/deleteXxx.
 3. **Colors:** only CSS variables/semantic tokens in components. Palette values live centrally in src/app/globals.css. No direct color utilities/hex classes bypassing tokens.
-4. **Design:** Geist Sans + Geist Mono, no Inter. No blue CTA #3b82f6 or cyan/purple gradients. Every visible component has entrance animation with prefers-reduced-motion support.
+4. **Design:** Follow the scutilabs tokens, typography, and component rules in VISUAL_ECOSYSTEM.md. Respect prefers-reduced-motion for entrance animations.
 5. **Modules:** src/modules/<domain>/{types,schema,actions,queries,service}.ts and components/. Additional configuration/domain-operation files are allowed.
 6. **DRY:** inspect src/components/ui, src/hooks and src/types/shared.ts before introducing components, hooks or types. Reuse shared table/form/Kanban patterns.
 7. **Checks:** new test files only in an assigned CHECKPOINT. Ordinary tasks run build and visual checks of changed UI; typecheck is allowed for diagnosis. Never replace failed PostgreSQL with demo data.
@@ -402,7 +402,7 @@ Handle Result.ok and VALIDATION/UNAUTHORIZED/FORBIDDEN/NOT_FOUND/CONFLICT/STORAG
 
 - **Company/formatting:** Settings controls name/logo/timezone/date format/notification flags. Logo is validated inline PNG ≤256 KB and ≤1024 × 1024; no arbitrary URL fetch. Use ConfigurationProvider/useAppFormat in clients and configuredDate/configuredTimestamp on servers. DATE remains calendar-only; timestamps use workspace timezone. Defaults never hide storage errors.
 - **Language:** add matching en/ru catalog entries in src/i18n and preserve placeholders. Translate labels/errors/PDF/CSV; do not translate persisted enums or user text. Cookie evo_locale stores language; invalid values fall back to en.
-- **Theme:** edit central HSL tokens and semantic mappings; reuse ThemeProvider/UI/reduced-motion. The shared portfolio palette, typography, radii and migration brief are defined in [VISUAL_ECOSYSTEM.md](VISUAL_ECOSYSTEM.md). Header chrome remains dark in both themes using its own tokens. Check both themes, keyboard focus, disabled states and 375 px.
+- **Theme:** edit central HSL tokens and semantic mappings; reuse ThemeProvider/UI/reduced-motion. The scutilabs palette, typography and radii are defined in [VISUAL_ECOSYSTEM.md](VISUAL_ECOSYSTEM.md). Check both themes, keyboard focus, disabled states and 390 px.
 - **Forms/tables/boards:** reuse RHF/Zod sheets, TanStack pagination and shared DnD. Save through versioned Server Actions with visible network/conflict errors.
 - **Permissions:** change canonical permissions and server guards together, then UI. Unknown roles fail closed; Employee.managerId does not imply an ACL.
 - **Schema/seed/deploy:** add SQL migrations, validate real PostgreSQL, preserve sample isolation/explicit seed and third-party font licenses. Keep secrets and environment databases separate.
@@ -416,7 +416,7 @@ Handle Result.ok and VALIDATION/UNAUTHORIZED/FORBIDDEN/NOT_FOUND/CONFLICT/STORAG
 - No accounting ledger, refunds/allocations, accrual reports or FX engine. Inventory lacks reservations/lots/FIFO; leave lacks public holidays/accrual/carryover.
 - Kanban persists status, not custom rank. Palette searches navigation/actions and bounded legacy records, not every normalized entity.
 - Audit is append-only by application convention; only StockMovement has a DB immutability trigger. No universal outbox/workflow engine/idempotency API.
-- Initial next/font builds fetch Geist and need network; runtime PDF uses local fonts/CSS/PDFKit assets.
+- UI and PDF fonts are bundled locally. Prisma may need network access to obtain its platform binaries.
 - Each installation needs backups, monitoring, environment isolation and security review. Local checkpoint success does not verify an external deployment.
 
 ## Contributing
@@ -429,4 +429,4 @@ Commit when authorized; PR descriptions explain behavior and evidence. Do not an
 
 ## License (MIT)
 
-Project source is available under the [MIT License](../LICENSE). Fonts retain their [OFL license](../public/fonts/OFL-Geist.txt); dependencies retain their respective licenses. Reference projects in [references.md](references.md) keep their own licenses.
+Project source is available under the [MIT License](../LICENSE). Fonts retain their [OFL licenses](../public/fonts/README.md); dependencies retain their respective licenses. Reference projects in [references.md](references.md) keep their own licenses.

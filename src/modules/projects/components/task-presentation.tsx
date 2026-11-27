@@ -9,12 +9,11 @@ import type { Task, TaskAssignee, TaskPriority, TaskStatus } from "../task-types
 
 export const TASK_STATUS_LABELS: Record<TaskStatus | "CANCELLED", string> = { TODO: "К выполнению", IN_PROGRESS: "В работе", IN_REVIEW: "На проверке", DONE: "Завершена", CANCELLED: "Отменена (история)" };
 export const TASK_PRIORITY_LABELS: Record<TaskPriority, string> = { LOW: "Низкий", MEDIUM: "Средний", HIGH: "Высокий", URGENT: "Срочный" };
-const priorityTones = { LOW: "info", MEDIUM: "primary", HIGH: "warning", URGENT: "danger" } as const;
+const priorityTones = { LOW: "info", MEDIUM: "subtle", HIGH: "warning", URGENT: "danger" } as const;
 /** Show a task priority with both text and a design-system tone. */
 export function TaskPriorityBadge({ priority }: { priority: TaskPriority }) {
-  const { t } = useI18n();
-  const { dateLabel } = useAppFormat();
- const tone = priorityTones[priority]; return <Badge variant="outline" style={{ color: `hsl(var(--color-${tone}))`, backgroundColor: `hsl(var(--color-${tone}-soft))` }}>{t(TASK_PRIORITY_LABELS[priority])}</Badge>; }
+  return <Badge status={TASK_PRIORITY_LABELS[priority]} tone={priorityTones[priority]} />;
+}
 /** Render a shared avatar for the assigned workspace member, or explicit unassigned text. */
 export function TaskAssigneeAvatar({ assignee }: { assignee: TaskAssignee | null }) {
   const { t } = useI18n();

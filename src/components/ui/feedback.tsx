@@ -13,7 +13,7 @@ export function ErrorPanel({ error }: { error: AppError }) {
 /** Announce empty list and search states. */
 export function EmptyState({ title = "Пока ничего нет", description = "Добавьте первую запись, чтобы начать работу.", action }: { title?: string; description?: string; action?: React.ReactNode }) {
   const { t } = useI18n();
- return <div className="motion-fade flex min-h-60 flex-col items-center justify-center px-5 py-10 text-center"><div aria-hidden="true" className="relative mb-6 flex size-20 items-center justify-center"><span className="absolute inset-0 rounded-full border border-dashed bg-muted/40" /><span className="absolute inset-2 rounded-full border bg-surface" /><span className="relative rounded-xl border bg-muted p-3 shadow-sm"><Inbox className="size-6 text-primary" /></span></div><h3 className="text-sm font-semibold">{t(title)}</h3><p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{t(description)}</p>{action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}</div>; }
+ return <div className="motion-fade flex min-h-60 flex-col items-center justify-center px-5 py-10 text-center"><div aria-hidden="true" className="mb-5 flex size-12 items-center justify-center rounded-full border border-dashed border-[hsl(var(--color-decoration))]"><Inbox className="size-5 text-muted-foreground" /></div><h3 className="section-title">{t(title)}</h3><p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{t(description)}</p>{action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}</div>; }
 
 /** Render an accessible busy indicator in forms and buttons. */
 export function Spinner() {

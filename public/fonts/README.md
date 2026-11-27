@@ -10,3 +10,13 @@ from fontTools.varLib.instancer import instantiateVariableFont
 font = TTFont("public/fonts/Geist.ttf")
 instantiateVariableFont(font, {"wght": 400}, inplace=False).save("public/fonts/Geist-Regular.ttf")
 ```
+
+## Шрифты интерфейса
+
+Браузер загружает локальные WOFF2-поднаборы из этого каталога. Правила подключения находятся в [fonts.css](../../src/app/fonts.css).
+
+| Шрифт | Начертание и поднаборы | Лицензия |
+| --- | --- | --- |
+| [Google Sans](https://github.com/google/fonts/tree/main/ofl/googlesans) | 500, latin, latin-ext, cyrillic | [OFL](OFL-GoogleSans.txt) |
+| [Onest](https://github.com/google/fonts/tree/main/ofl/onest) | 400–600, latin, latin-ext, cyrillic | [OFL](OFL-Onest.txt) |
+| [JetBrains Mono](https://github.com/google/fonts/tree/main/ofl/jetbrainsmono) | 500, latin | [OFL](OFL-JetBrainsMono.txt) |

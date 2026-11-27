@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n/use-i18n";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Layers3, LogOut, X } from "lucide-react";
+import { ChevronDown, LogOut, X } from "lucide-react";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, useSidebar } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -49,11 +49,11 @@ function SidebarNavigation({ pathname, collapsed, projectCount, inventoryAlert, 
         const leaveHint = item.href === "/hr" && leavePending ? leavePending.ok ? t`Ожидают согласования отпусков: ${leavePending.data}` : t("Согласования недоступны. Обновите отпуска") : "";
         const hint = stockHint || leaveHint;
         const link = <Link href={item.href} aria-label={hint ? `${t(item.label)}. ${hint}` : t(item.label)} title={hint || undefined} aria-current={isNavigationActive(pathname, item.href) ? "page" : undefined} onClick={onNavigate} className={cn("relative shell-nav-link nav-link", collapsed && "shell-nav-link-collapsed", isNavigationActive(pathname, item.href) && "active")}>
-          <item.icon className="size-[18px] shrink-0" aria-hidden="true" />
+          <item.icon className="size-5 shrink-0" aria-hidden="true" />
           <span className={collapsed ? "sr-only" : "truncate"}>{t(item.label)}</span>
-          {item.href === "/projects" && projectCount !== null && !collapsed && <span className="ml-auto rounded border px-1.5 py-0.5 font-mono text-[9px] muted">{projectCount}</span>}
-          {showStockAlert && <span aria-hidden="true" data-inventory-alert className={cn("motion-fade rounded border border-warning/30 bg-warning/10 px-1.5 py-0.5 font-mono text-[10px] text-warning", collapsed ? "absolute -right-1 -top-1 px-1" : "ml-auto")}>{inventoryAlert.ok ? inventoryAlert.data.total > 99 ? "99+" : inventoryAlert.data.total : "!"}</span>}
-          {item.href === "/hr" && leavePending && (!leavePending.ok || leavePending.data > 0) && <span aria-hidden="true" data-leave-pending className={cn("motion-fade rounded border border-warning/30 bg-warning/10 px-1.5 py-0.5 font-mono text-[10px] text-warning", collapsed ? "absolute -right-1 -top-1 px-1" : "ml-auto")}>{leavePending.ok ? leavePending.data > 99 ? "99+" : leavePending.data : "!"}</span>}
+          {item.href === "/projects" && projectCount !== null && !collapsed && <span className="ml-auto rounded-full border px-1.5 py-0.5 text-xs tabular-nums muted">{projectCount}</span>}
+          {showStockAlert && <span aria-hidden="true" data-inventory-alert className={cn("motion-fade rounded-full border bg-surface px-1.5 py-0.5 text-xs tabular-nums", collapsed ? "absolute -right-1 -top-1 px-1" : "ml-auto")}>{inventoryAlert.ok ? inventoryAlert.data.total > 99 ? "99+" : inventoryAlert.data.total : "!"}</span>}
+          {item.href === "/hr" && leavePending && (!leavePending.ok || leavePending.data > 0) && <span aria-hidden="true" data-leave-pending className={cn("motion-fade rounded-full border bg-surface px-1.5 py-0.5 text-xs tabular-nums", collapsed ? "absolute -right-1 -top-1 px-1" : "ml-auto")}>{leavePending.ok ? leavePending.data > 99 ? "99+" : leavePending.data : "!"}</span>}
         </Link>;
         return <li key={item.href}>{collapsed ? <Tooltip><TooltipTrigger asChild>{link}</TooltipTrigger><TooltipContent side="right">{hint ? `${t(item.label)} · ${hint}` : t(item.label)}</TooltipContent></Tooltip> : link}</li>;
       })}</ul>
@@ -88,11 +88,11 @@ export function AppSidebar({ pathname, session, projectCount, inventoryAlert: in
   function handleNavigate() { setOpenMobile(false); }
   function handleWorkspaceOpen() { setOpenMobile(false); onWorkspaceOpen(); }
 
-  return <Sidebar collapsible="icon" className="shell-sidebar">
+  return <Sidebar collapsible="icon" variant="floating" className="!p-[var(--shell-gutter)] !pr-0">
     <div id="workspace-sidebar" role="complementary" aria-label={t("Боковая панель")} className="flex h-full min-h-0 flex-col" data-collapsed={collapsed}>
       <SidebarHeader className={cn("!gap-0 !p-4", collapsed && "!px-3")}>
         <div className="mb-5 flex h-10 items-center justify-between">
-          <Link href="/" onClick={handleNavigate} className="motion flex min-w-0 items-center gap-2.5 rounded-lg p-1" aria-label={t("Evo ERP — главная")}><span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-primary text-primary-foreground"><Layers3 className="size-5" strokeWidth={2.5} /></span><span className={cn("whitespace-nowrap text-[23px] font-semibold tracking-[-.06em]", collapsed && "sr-only")}>{t("evo")}<span className="ml-1.5 text-[10px] font-medium uppercase tracking-[.14em] muted">{t("ERP")}</span></span></Link>
+          <Link href="/" onClick={handleNavigate} className="motion flex min-w-0 items-center gap-2.5 rounded-lg p-1" aria-label={t("Evo ERP — главная")}><span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-dashed border-[hsl(var(--color-decoration))]"><span className="size-2 rounded-full bg-[hsl(var(--color-scuti))]" /></span><span className={cn("whitespace-nowrap font-display text-[23px] font-medium tracking-[-.04em]", collapsed && "sr-only")}>{t("evo")}<span className="ml-1.5 text-[10px] font-medium uppercase tracking-[.14em] muted">{t("ERP")}</span></span></Link>
           {isMobile && <Button variant="ghost" size="icon" className="!size-11" onClick={handleNavigate} aria-label={t("Закрыть меню")}><X /></Button>}
         </div>
         <button onClick={handleWorkspaceOpen} aria-label={t`Рабочее пространство: ${settings.companyName}`} title={collapsed ? settings.companyName : undefined} className={cn("motion flex h-16 w-full items-center gap-2.5 rounded-xl border bg-surface p-3 text-left transition-colors hover:bg-accent", collapsed && "!h-12 justify-center !gap-0 !p-0")}><Avatar className="size-8 shrink-0 rounded-lg"><AvatarImage src={settings.logo ?? undefined} alt="" className="object-contain" /><AvatarFallback>{initials(settings.companyName)}</AvatarFallback></Avatar><span className={collapsed ? "sr-only" : "min-w-0 flex-1"}><span className="block truncate text-xs font-medium">{settings.companyName}</span><span className="mt-1 block text-[10px] muted">{t("Рабочее пространство")}</span></span>{!collapsed && <ChevronDown className="size-3 shrink-0 muted" />}</button>

@@ -6,14 +6,11 @@ import { initials } from "@/lib/utils";
 import type { ContactAssignee, ContactTableRow } from "../types";
 
 export const CONTACT_STAGE_LABELS = { LEAD: "Лид", PROSPECT: "Потенциальный", CUSTOMER: "Клиент", INACTIVE: "Неактивен" } as const;
-const stageTones = { LEAD: "info", PROSPECT: "warning", CUSTOMER: "success", INACTIVE: "muted" } as const;
+const stageTones = { LEAD: "info", PROSPECT: "warning", CUSTOMER: "success", INACTIVE: "subtle" } as const;
 
 /** Render a textual stage with semantic color tokens and a redundant status dot. */
 export function ContactStageBadge({ stage }: { stage: ContactTableRow["stage"] }) {
-  const { t } = useI18n();
-
-  const tone = stageTones[stage];
-  return <Badge variant="outline" className="whitespace-nowrap border-transparent" style={{ color: `hsl(var(--color-${tone}))`, background: `hsl(var(--color-${tone === "muted" ? "hover" : `${tone}-soft`}))` }}><span className="size-1.5 rounded-full bg-current" aria-hidden="true" />{t(CONTACT_STAGE_LABELS[stage])}</Badge>;
+  return <Badge status={CONTACT_STAGE_LABELS[stage]} tone={stageTones[stage]} className="whitespace-nowrap" />;
 }
 
 /** Display an assignee avatar with an accessible name and an initials fallback. */

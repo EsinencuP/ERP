@@ -29,4 +29,4 @@ English is the default; Russian is available in Settings. Business currency is E
 
 ## License
 
-[MIT](LICENSE). Bundled fonts retain their [OFL license](public/fonts/OFL-Geist.txt).
+[MIT](LICENSE). Bundled fonts retain their [OFL licenses](public/fonts/README.md).
